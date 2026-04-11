@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  mock-source:
+    image: postgres:16
+    container_name: aireadydata-pg
+    environment:
+      POSTGRES_USER: aireadydata
+      POSTGRES_PASSWORD: aireadydata
+      POSTGRES_DB: aireadydata
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./pipelines/sample_data.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aireadydata"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: aireadydata-backend
+    env_file: .env
+    environment:
+      PG_DSN: postgresql://aireadydata:aireadydata@mock-source:5432/aireadydata
+      ONELAKE_LOCAL_ROOT: /app/data/onelake
+      STATE_DB_URL: sqlite:////app/data/state.db
+      CORS_ORIGINS: "*"
+    depends_on:
+      mock-source:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: aireadydata-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  pgdata:

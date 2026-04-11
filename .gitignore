@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.log
+
+# Data & runtime
+data/*.sqlite
+data/*.db
+data/onelake/
+data/purview/
+data/quarantine.jsonl
+data/dq_metrics.jsonl
+data/dlq.jsonl
+data/state.json
+data/cdc_*.json
+config/manifests/*.json
+pipelines/architect/out/
+notebooks/*/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+*.pem
