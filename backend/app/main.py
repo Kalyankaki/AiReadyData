@@ -86,7 +86,11 @@ broker = RunBroker()
 def _startup() -> None:
     logging.basicConfig(level=logging.INFO)
     ensure_runtime_dirs()
-    init_db()
+    try:
+        init_db()
+    except Exception as exc:
+        # In Vercel serverless the DB may already be initialised by api/index.py
+        log.warning("init_db skipped (already done?): %s", exc)
     log.info("AIReadyData backend ready.")
 
 

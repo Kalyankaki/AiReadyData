@@ -1,0 +1,8 @@
+# Root requirements.txt — used by Vercel Python runtime for the /api function.
+# Keep this lean to stay under the 500MB bundle limit and minimize cold starts.
+fastapi>=0.110,<1.0
+uvicorn>=0.27
+pydantic>=2.5,<3.0
+pydantic-settings>=2.1
+sqlalchemy>=2.0,<3.0
+networkx>=3.2,<4.0
