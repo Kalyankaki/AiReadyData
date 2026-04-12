@@ -18,7 +18,8 @@ from fastapi import (BackgroundTasks, Depends, FastAPI, HTTPException,
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
-from config import MANIFESTS_DIR, ONELAKE_LOCAL, ensure_runtime_dirs, get_settings
+import config.settings as _cfg
+from config import ensure_runtime_dirs, get_settings
 from dq.dq_engine import (DQEngine, MetricsSink, QuarantineSink,
                           generate_rules_from_manifest)
 from dq.reconciliation import reconcile_layers
@@ -85,7 +86,10 @@ broker = RunBroker()
 @app.on_event("startup")
 def _startup() -> None:
     logging.basicConfig(level=logging.INFO)
-    ensure_runtime_dirs()
+    try:
+        ensure_runtime_dirs()
+    except OSError:
+        pass  # Vercel serverless: dirs outside /tmp are read-only
     try:
         init_db()
     except Exception as exc:
@@ -195,7 +199,7 @@ def get_manifest(source_id: int, db: Session = Depends(get_db)) -> Dict[str, Any
     src = db.get(Source, source_id)
     if not src:
         raise HTTPException(404, "Source not found")
-    path = MANIFESTS_DIR / f"{src.name}.json"
+    path = _cfg.MANIFESTS_DIR / f"{src.name}.json"
     if not path.exists():
         raise HTTPException(404, "Manifest not yet produced — discovery still running")
     return json.loads(path.read_text())
@@ -214,7 +218,7 @@ def trigger_run(
     if not src:
         raise HTTPException(404, "Source not found")
 
-    manifest_path = MANIFESTS_DIR / f"{src.name}.json"
+    manifest_path = _cfg.MANIFESTS_DIR / f"{src.name}.json"
     if not manifest_path.exists():
         raise HTTPException(400, "Manifest missing — run discovery first")
     manifest = json.loads(manifest_path.read_text())
@@ -261,7 +265,7 @@ def _background_run_pipeline(run_id: str, source_id: int, table: str, mode: str)
         if not src:
             return
 
-        manifest_path = MANIFESTS_DIR / f"{src.name}.json"
+        manifest_path = _cfg.MANIFESTS_DIR / f"{src.name}.json"
         manifest = json.loads(manifest_path.read_text())
         table_profile = next((t for t in manifest["tables"] if t["name"] == table), None)
 
@@ -483,7 +487,7 @@ def lineage(table: str) -> LineageGraph:
         for i in range(len(layers) - 1)
     ]
     # Also add column-level edges if a manifest is available
-    for m in MANIFESTS_DIR.glob("*.json"):
+    for m in _cfg.MANIFESTS_DIR.glob("*.json"):
         try:
             data = json.loads(m.read_text())
             for t in data.get("tables", []):

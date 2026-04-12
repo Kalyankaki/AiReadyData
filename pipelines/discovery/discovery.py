@@ -310,10 +310,11 @@ def discover_source(
     sample_limit: int = 5000,
 ) -> SourceManifest:
     """Run end-to-end discovery against a source and persist the manifest."""
-    from config import ensure_runtime_dirs, MANIFESTS_DIR
+    from config import ensure_runtime_dirs
+    import config.settings as _cfg
 
     ensure_runtime_dirs()
-    out_dir = Path(output_dir) if output_dir else MANIFESTS_DIR
+    out_dir = Path(output_dir) if output_dir else _cfg.MANIFESTS_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
 
     scorer = AIReadinessScorer()
