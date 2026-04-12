@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIReadyData — Executive Deck</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<style>
+:root{--bg:#0b0f1a;--card:#171e32;--border:#1e293b;--accent:#6ee7b7;--accent2:#2dd4bf;--ink:#e2e8f0;--dim:#94a3b8;--faint:#475569;--danger:#ef4444;--success:#22c55e;--warn:#f59e0b;}
+.reveal{font-family:'Inter',system-ui,sans-serif;}
+.reveal .slides{text-align:left;}
+.reveal .slides section{background:var(--bg)!important;color:var(--ink);}
+.reveal h1,.reveal h2,.reveal h3{color:var(--ink);font-weight:700;text-transform:none;letter-spacing:-0.02em;}
+.reveal h1{font-size:2.8em;}
+.reveal h2{font-size:2em;margin-bottom:.5em;}
+.reveal h3{font-size:1.3em;color:var(--accent);}
+.reveal p,.reveal li{color:var(--dim);font-size:.7em;line-height:1.7;}
+.reveal .accent{color:var(--accent);}
+.reveal .danger{color:var(--danger);}
+.reveal .success{color:var(--success);}
+.reveal .warn{color:var(--warn);}
+.reveal .big-num{font-size:4em;font-weight:800;line-height:1;margin:.2em 0;}
+.reveal .big-num.hero{font-size:5em;}
+.reveal .subtitle{font-size:.9em;color:var(--dim);font-weight:400;margin-top:.3em;}
+.reveal .tag{display:inline-block;padding:.15em .6em;border-radius:999px;font-size:.55em;font-weight:600;margin:.15em;background:rgba(110,231,183,.15);color:var(--accent);}
+.reveal .tag.danger{background:rgba(239,68,68,.15);color:var(--danger);}
+.reveal .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;margin-top:1em;}
+.reveal .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;margin-top:1em;}
+.reveal .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5em;margin-top:1em;}
+.reveal .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2em;text-align:center;}
+.reveal .card h3{font-size:.8em;margin:0 0 .3em;}
+.reveal .card p{font-size:.6em;margin:0;}
+.reveal .card .card-num{font-size:2em;font-weight:800;line-height:1.2;}
+.reveal .pill{display:inline-flex;align-items:center;gap:.3em;padding:.3em .8em;border-radius:8px;font-size:.55em;font-weight:600;margin:.2em;}
+.reveal .pill.bronze{background:rgba(205,127,50,.2);color:#cd7f32;border:1px solid #cd7f32;}
+.reveal .pill.silver{background:rgba(148,163,184,.15);color:#94a3b8;border:1px solid #64748b;}
+.reveal .pill.gold{background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid #fbbf24;}
+.reveal .pill.platinum{background:rgba(110,231,183,.15);color:#6ee7b7;border:1px solid #6ee7b7;}
+/* pipeline flow */
+.pipeline{display:flex;align-items:center;gap:0;margin:1em 0;flex-wrap:wrap;justify-content:center;}
+.pipeline .stage{background:var(--card);border:1.5px solid var(--accent);border-radius:10px;padding:.5em .7em;font-size:.5em;font-weight:600;color:var(--accent);text-align:center;min-width:90px;position:relative;}
+.pipeline .arrow{color:var(--accent);font-size:1.2em;margin:0 .15em;opacity:.6;}
+/* bar chart */
+.bar-chart{display:flex;align-items:flex-end;gap:2em;justify-content:center;height:220px;margin-top:1em;}
+.bar-chart .bar{display:flex;flex-direction:column;align-items:center;gap:.3em;}
+.bar-chart .bar-fill{width:100px;border-radius:8px 8px 0 0;transition:height .6s;}
+.bar-chart .bar-label{font-size:.55em;color:var(--dim);}
+.bar-chart .bar-value{font-size:.7em;font-weight:700;}
+/* score ring */
+.score-ring{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring .score-label{position:absolute;font-size:1.8em;font-weight:800;color:var(--accent);}
+/* CTA button */
+.cta-btn{display:inline-block;padding:.6em 2em;background:linear-gradient(135deg,#14b8a6,#6ee7b7);color:#0b0f1a;font-weight:700;border-radius:10px;font-size:.7em;text-decoration:none;margin-top:.5em;transition:transform .2s;}
+.cta-btn:hover{transform:scale(1.05);}
+.cta-btn.outline{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+/* factor bars */
+.factor-row{display:flex;align-items:center;gap:.6em;margin:.25em 0;font-size:.6em;}
+.factor-row .factor-name{width:120px;text-align:right;color:var(--dim);}
+.factor-row .factor-bar-bg{flex:1;height:14px;background:var(--border);border-radius:7px;overflow:hidden;}
+.factor-row .factor-bar-fill{height:100%;border-radius:7px;background:var(--accent);}
+.factor-row .factor-pct{width:40px;font-weight:700;color:var(--accent);}
+/* dq list */
+.dq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;margin-top:.8em;}
+.dq-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.6em;text-align:center;}
+.dq-item .dq-icon{font-size:1.5em;margin-bottom:.2em;}
+.dq-item .dq-name{font-size:.55em;font-weight:700;color:var(--ink);}
+.dq-item .dq-desc{font-size:.45em;color:var(--dim);margin-top:.15em;}
+/* footer */
+.slide-footer{position:absolute;bottom:20px;left:40px;right:40px;display:flex;justify-content:space-between;font-size:.4em;color:var(--faint);}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section>
+  <div style="text-align:center;padding-top:1em;">
+    <div style="display:inline-flex;align-items:center;gap:.4em;margin-bottom:.5em;">
+      <div style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#14b8a6,#6ee7b7);display:flex;align-items:center;justify-content:center;font-size:1.6em;font-weight:800;color:#0b0f1a;">A</div>
+    </div>
+    <h1 style="text-align:center;margin:0;">AIReadyData</h1>
+    <p class="subtitle" style="text-align:center;font-size:1.1em;max-width:700px;margin:.4em auto;">From Legacy Databases to AI-Ready<br>in <span class="accent">Hours</span>, Not Months</p>
+    <p style="text-align:center;font-size:.55em;color:var(--faint);margin-top:1.5em;">Oracle &bull; PostgreSQL &rarr; Microsoft Fabric OneLake</p>
+    <div style="text-align:center;margin-top:1em;">
+      <span class="tag">Hyperscale Pipeline Accelerator</span>
+      <span class="tag">AI-Ready Feature Tables</span>
+      <span class="tag">Zero Manual Code</span>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: The Problem -->
+<section>
+  <h2>The Problem <span class="danger">is Expensive</span></h2>
+  <div class="big-num danger" style="font-size:3em;">80%</div>
+  <p style="font-size:.85em;color:var(--ink);margin-bottom:.8em;">of data engineering time is spent on plumbing — not insight.</p>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-num danger">40 hrs</div>
+      <h3>Per Table</h3>
+      <p>Manual schema mapping, type conversion, DQ rules, and testing for each table</p>
+    </div>
+    <div class="card">
+      <div class="card-num danger">6–12 mo</div>
+      <h3>Time to Production</h3>
+      <p>Typical enterprise data migration timeline before any ML model sees the data</p>
+    </div>
+    <div class="card">
+      <div class="card-num danger">0%</div>
+      <h3>DQ Automation</h3>
+      <p>Most teams hand-write quality checks — if they write them at all</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: The Cost -->
+<section>
+  <h2>The Cost of <span class="danger">Doing Nothing</span></h2>
+  <div style="text-align:center;">
+    <div class="big-num hero danger">$2.4M</div>
+    <p style="font-size:.9em;color:var(--ink);">in manual labor for a 500-table migration</p>
+    <p style="font-size:.65em;color:var(--dim);">500 tables &times; 40 hours &times; $120/hr = 20,000 engineering hours</p>
+  </div>
+  <div class="bar-chart">
+    <div class="bar">
+      <div class="bar-value danger">20,000 hrs</div>
+      <div class="bar-fill" style="height:200px;background:linear-gradient(to top,#7f1d1d,#ef4444);"></div>
+      <div class="bar-label">Manual</div>
+    </div>
+    <div class="bar">
+      <div class="bar-value success">&lt;1 hr</div>
+      <div class="bar-fill" style="height:4px;background:linear-gradient(to top,#064e3b,#22c55e);"></div>
+      <div class="bar-label">AIReadyData</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: The Solution -->
+<section>
+  <h2>One Platform. <span class="accent">Nine Stages.</span><br>Zero Manual Pipeline Code.</h2>
+  <p style="font-size:.8em;color:var(--ink);margin:.6em 0;">AIReadyData automates the complete journey from Oracle/PostgreSQL discovery to AI-ready feature tables in Microsoft Fabric OneLake.</p>
+  <div class="grid-3" style="margin-top:1.2em;">
+    <div class="card" style="border-color:var(--accent);">
+      <div style="font-size:2em;">&#128269;</div>
+      <h3>Discover</h3>
+      <p>Auto-introspect schemas, profile columns, detect PII, score AI readiness</p>
+    </div>
+    <div class="card" style="border-color:var(--accent);">
+      <div style="font-size:2em;">&#9881;</div>
+      <h3>Transform</h3>
+      <p>Medallion architecture: Bronze&rarr;Silver&rarr;Gold&rarr;Platinum with auto type mapping + SCD2</p>
+    </div>
+    <div class="card" style="border-color:var(--accent);">
+      <div style="font-size:2em;">&#128737;</div>
+      <h3>Govern</h3>
+      <p>Auto DQ rules, Purview lineage, PII labeling — audit-ready from day one</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: 9-Stage Pipeline -->
+<section>
+  <h2>The <span class="accent">9-Stage</span> Pipeline</h2>
+  <p style="font-size:.65em;">End-to-end automation — no manual handoffs between stages.</p>
+  <div class="pipeline">
+    <div class="stage">&#128269;<br>Discovery</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#128200;<br>Assessment</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#127959;<br>Architecture</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#128229;<br>Extraction</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#9881;<br>Transform</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#9989;<br>Data Quality</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#128737;<br>Governance</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#129302;<br>AI Optimize</div><span class="arrow">&rarr;</span>
+    <div class="stage">&#128202;<br>Monitoring</div>
+  </div>
+  <div class="grid-3" style="margin-top:.8em;">
+    <div style="font-size:.5em;color:var(--dim);">
+      <strong class="accent">Extraction</strong><br>
+      ROWID / ctid partitioning<br>8-way parallel reads<br>Full, incremental &amp; CDC modes
+    </div>
+    <div style="font-size:.5em;color:var(--dim);">
+      <strong class="accent">Transform</strong><br>
+      Oracle NUMBER&rarr;INT/LONG/DECIMAL<br>SCD2 auto-detection<br>Dedup by PK + timestamp
+    </div>
+    <div style="font-size:.5em;color:var(--dim);">
+      <strong class="accent">AI Optimize</strong><br>
+      Rolling window features (1d–365d)<br>Text chunking (512 tokens)<br>Z-ORDER on top-3 cardinality cols
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: AI Readiness Score -->
+<section>
+  <div class="grid-2">
+    <div>
+      <h2>AI Readiness <span class="accent">Score</span></h2>
+      <p style="font-size:.7em;color:var(--ink);">Every table gets a 0–100 score measuring how ready the data is for machine learning — computed automatically during discovery.</p>
+      <div style="margin-top:1em;">
+        <div class="factor-row"><span class="factor-name">Completeness</span><div class="factor-bar-bg"><div class="factor-bar-fill" style="width:90%;"></div></div><span class="factor-pct">30%</span></div>
+        <div class="factor-row"><span class="factor-name">Uniqueness</span><div class="factor-bar-bg"><div class="factor-bar-fill" style="width:75%;"></div></div><span class="factor-pct">20%</span></div>
+        <div class="factor-row"><span class="factor-name">Freshness</span><div class="factor-bar-bg"><div class="factor-bar-fill" style="width:80%;"></div></div><span class="factor-pct">20%</span></div>
+        <div class="factor-row"><span class="factor-name">Cardinality</span><div class="factor-bar-bg"><div class="factor-bar-fill" style="width:65%;"></div></div><span class="factor-pct">15%</span></div>
+        <div class="factor-row"><span class="factor-name">Referential</span><div class="factor-bar-bg"><div class="factor-bar-fill" style="width:70%;"></div></div><span class="factor-pct">15%</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;">
+      <div class="score-ring">
+        <svg width="220" height="220">
+          <circle cx="110" cy="110" r="95" stroke="var(--border)" stroke-width="12" fill="transparent"/>
+          <circle cx="110" cy="110" r="95" stroke="var(--accent)" stroke-width="12" fill="transparent"
+            stroke-dasharray="597" stroke-dashoffset="120" stroke-linecap="round"/>
+        </svg>
+        <span class="score-label">80</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: Medallion Architecture -->
+<section>
+  <h2>Medallion <span class="accent">Architecture</span></h2>
+  <p style="font-size:.65em;">Four layers — each auto-generated from the discovery manifest. One Fabric notebook per table per layer.</p>
+  <div class="grid-4" style="margin-top:.8em;">
+    <div class="card" style="border-color:#cd7f32;">
+      <span class="pill bronze">Bronze</span>
+      <p style="margin-top:.5em;font-size:.55em;color:var(--ink);font-weight:600;">Raw Landing</p>
+      <p style="font-size:.45em;">Source-faithful schema<br>+ system columns<br>(_row_hash, _batch_id, _operation)<br>Partitioned by ingest date</p>
+    </div>
+    <div class="card" style="border-color:#64748b;">
+      <span class="pill silver">Silver</span>
+      <p style="margin-top:.5em;font-size:.55em;color:var(--ink);font-weight:600;">Cleansed &amp; Typed</p>
+      <p style="font-size:.45em;">Auto type mapping<br>Dedup by PK + timestamp<br>SCD2 for dimension tables<br>UTC normalization</p>
+    </div>
+    <div class="card" style="border-color:#fbbf24;">
+      <span class="pill gold">Gold</span>
+      <p style="margin-top:.5em;font-size:.55em;color:var(--ink);font-weight:600;">Business-Ready</p>
+      <p style="font-size:.45em;">Pre-joined wide tables<br>Daily/weekly aggregations<br>Z-ORDER on top-3 columns<br>Optimized for BI</p>
+    </div>
+    <div class="card" style="border-color:#6ee7b7;">
+      <span class="pill platinum">Platinum</span>
+      <p style="margin-top:.5em;font-size:.55em;color:var(--ink);font-weight:600;">AI Feature Tables</p>
+      <p style="font-size:.45em;">Rolling windows (1d–365d)<br>Text chunking (512 tokens)<br>Entity-keyed features<br>ML-ready from day one</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:.8em;">
+    <span style="font-size:1.2em;color:var(--accent);">&#9664;</span>
+    <span style="font-size:.55em;color:var(--dim);margin:0 .5em;">Oracle / PostgreSQL</span>
+    <span style="font-size:1.2em;color:var(--accent);">&#9654; &#9654; &#9654; &#9654;</span>
+    <span style="font-size:.55em;color:var(--dim);margin:0 .5em;">Microsoft Fabric OneLake</span>
+    <span style="font-size:1.2em;color:var(--accent);">&#9654;</span>
+  </div>
+</section>
+
+<!-- SLIDE 8: Data Quality -->
+<section>
+  <h2><span class="accent">7</span> Rule Types. <span class="accent">Zero</span> Manual Config.</h2>
+  <p style="font-size:.65em;">Rules are auto-generated from column profiling. Failing batches are quarantined — never pollute Silver.</p>
+  <div class="dq-grid">
+    <div class="dq-item"><div class="dq-icon">&#8709;</div><div class="dq-name">Null</div><div class="dq-desc">Enforced where profiled null_pct = 0</div></div>
+    <div class="dq-item"><div class="dq-icon">&#128274;</div><div class="dq-name">Unique</div><div class="dq-desc">Columns with &gt;99.9% distinctness</div></div>
+    <div class="dq-item"><div class="dq-icon">&#8596;</div><div class="dq-name">Range</div><div class="dq-desc">Numeric values within p5–p95</div></div>
+    <div class="dq-item"><div class="dq-icon">&#128270;</div><div class="dq-name">Regex</div><div class="dq-desc">PII patterns validated at ingest</div></div>
+  </div>
+  <div class="dq-grid" style="grid-template-columns:repeat(3,1fr);margin-top:.5em;">
+    <div class="dq-item"><div class="dq-icon">&#128279;</div><div class="dq-name">Referential</div><div class="dq-desc">FK integrity via join check</div></div>
+    <div class="dq-item"><div class="dq-icon">&#128202;</div><div class="dq-name">Volume</div><div class="dq-desc">Row count within &plusmn;20% of baseline</div></div>
+    <div class="dq-item"><div class="dq-icon">&#9200;</div><div class="dq-name">Freshness</div><div class="dq-desc">MAX(timestamp) within N days</div></div>
+  </div>
+  <div style="text-align:center;margin-top:.8em;">
+    <span class="tag">Score &lt; 95% &rarr; Quarantine</span>
+    <span class="tag">Cross-layer reconciliation</span>
+    <span class="tag">Drift alerts</span>
+  </div>
+</section>
+
+<!-- SLIDE 9: Governance & PII -->
+<section>
+  <h2>Governance &amp; <span class="accent">PII Protection</span></h2>
+  <div class="grid-2">
+    <div>
+      <h3 style="margin-top:.5em;">Auto PII Detection</h3>
+      <p style="font-size:.65em;">Six categories detected via regex + column-name heuristics during discovery. Zero configuration.</p>
+      <div style="margin-top:.6em;">
+        <span class="tag danger">SSN</span>
+        <span class="tag danger">Email</span>
+        <span class="tag danger">Phone</span>
+        <span class="tag danger">Credit Card</span>
+        <span class="tag danger">IP Address</span>
+        <span class="tag danger">Date of Birth</span>
+      </div>
+      <h3 style="margin-top:.8em;">Column-Level Lineage</h3>
+      <p style="font-size:.65em;">Every transform is tracked: source_column &rarr; transform_step &rarr; target_column. Full audit trail.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:.5em;">Microsoft Purview</h3>
+      <p style="font-size:.65em;">Native integration with Purview Atlas API:</p>
+      <div style="margin-top:.5em;font-size:.6em;color:var(--dim);">
+        <div style="padding:.3em 0;border-bottom:1px solid var(--border);">&#9989; &nbsp;DataSet entities registered per Delta table</div>
+        <div style="padding:.3em 0;border-bottom:1px solid var(--border);">&#9989; &nbsp;Column-level lineage via Atlas LineageInfo API</div>
+        <div style="padding:.3em 0;border-bottom:1px solid var(--border);">&#9989; &nbsp;MIP sensitivity labels auto-applied to PII columns</div>
+        <div style="padding:.3em 0;border-bottom:1px solid var(--border);">&#9989; &nbsp;Classification labels propagated across layers</div>
+        <div style="padding:.3em 0;">&#9989; &nbsp;Audit-ready from day one</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: ROI -->
+<section>
+  <h2>Return on Investment</h2>
+  <div style="text-align:center;">
+    <div class="big-num hero success">$2.4M</div>
+    <p style="font-size:.9em;color:var(--ink);margin:0;">saved per 500-table migration</p>
+  </div>
+  <div class="grid-3" style="margin-top:.8em;">
+    <div class="card">
+      <div class="card-num" style="color:var(--ink);">500</div>
+      <h3>Tables</h3>
+      <p>Source tables migrated</p>
+    </div>
+    <div class="card">
+      <div class="card-num danger">20,000 hrs</div>
+      <h3>Manual Baseline</h3>
+      <p>40 hrs/table &times; $120/hr</p>
+    </div>
+    <div class="card">
+      <div class="card-num success">&lt;1 hr</div>
+      <h3>Automated</h3>
+      <p>End-to-end pipeline execution</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:.6em;">
+    <span class="tag" style="font-size:.7em;">99.99% time reduction</span>
+    <span class="tag" style="font-size:.7em;">Weeks to production, not months</span>
+    <span class="tag" style="font-size:.7em;">Scales linearly to 1000+ tables</span>
+  </div>
+</section>
+
+<!-- SLIDE 11: Live Demo -->
+<section>
+  <h2>See It <span class="accent">Live</span></h2>
+  <p style="font-size:.7em;color:var(--ink);">Full control plane: register sources, trigger pipelines, monitor DQ, explore lineage, calculate ROI — all from one dark-themed dashboard.</p>
+  <div class="grid-3" style="margin-top:.6em;">
+    <div class="card" style="border-color:var(--accent);">
+      <h3>&#128200; Dashboard</h3>
+      <p>Pipeline health, DQ trends, throughput metrics</p>
+    </div>
+    <div class="card" style="border-color:var(--accent);">
+      <h3>&#127760; Pipeline DAG</h3>
+      <p>9-stage visual flow with live WebSocket log streaming</p>
+    </div>
+    <div class="card" style="border-color:var(--accent);">
+      <h3>&#128176; ROI Calculator</h3>
+      <p>Interactive slider: scale 1&times;&ndash;20&times;, live savings number</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:1.2em;">
+    <a href="https://ai-ready-data.vercel.app" target="_blank" class="cta-btn">Try Live Demo &rarr;</a>
+  </div>
+</section>
+
+<!-- SLIDE 12: CTA -->
+<section>
+  <div style="text-align:center;padding-top:1.5em;">
+    <h2 style="text-align:center;">Ready to Make Your<br>Data <span class="accent">AI-Ready</span>?</h2>
+    <p style="text-align:center;font-size:.75em;color:var(--dim);max-width:600px;margin:.5em auto;">Stop spending months on manual pipeline code. AIReadyData takes you from Oracle/PostgreSQL to production-grade, governed, AI-ready feature tables in Fabric OneLake — in hours.</p>
+    <div style="text-align:center;margin-top:1.5em;">
+      <a href="https://ai-ready-data.vercel.app" target="_blank" class="cta-btn" style="font-size:.8em;">Launch Demo &rarr;</a>
+      &nbsp;&nbsp;
+      <a href="landing.html" class="cta-btn outline" style="font-size:.8em;">View Landing Page</a>
+    </div>
+    <div style="margin-top:2em;">
+      <span class="tag">Oracle</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Microsoft Fabric</span>
+      <span class="tag">Delta Lake</span>
+      <span class="tag">Purview</span>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  transition: 'slide',
+  backgroundTransition: 'fade',
+  controls: true,
+  progress: true,
+  center: false,
+  width: 1100,
+  height: 700,
+});
+</script>
+</body>
+</html>
